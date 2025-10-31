@@ -1,0 +1,62 @@
+// prisma/schema.prisma
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Experience {
+  id          String     @id @default(uuid())
+  title       String
+  description String
+  location    String
+  imageUrl    String
+  price       Float
+  slots       Slot[]
+  bookings    Booking[]   // 👈 Add this line — the opposite relation
+  createdAt   DateTime    @default(now())
+}
+
+model Slot {
+  id            String     @id @default(uuid())
+  date          DateTime
+  available     Boolean    @default(true)
+  experienceId  String
+  experience    Experience @relation(fields: [experienceId], references: [id])
+  bookings      Booking[]  // optional relation to bookings if needed
+}
+
+model Booking {
+  id            String     @id @default(uuid())
+  experienceId  String
+  experience    Experience @relation(fields: [experienceId], references: [id])
+  userName      String
+  userEmail     String
+  
+  slotId        String?     // ✅ Make optional
+  slot          Slot?       @relation(fields: [slotId], references: [id])
+
+  totalAmount   Float
+  promoCode     String?
+  status        String      @default("confirmed")
+
+  selectedDate  String?
+  selectedTime  String?
+  quantity      Int?        @default(1)
+
+  createdAt     DateTime    @default(now())
+}
+
+
+model Promo {
+  id        String   @id @default(uuid())
+  code      String   @unique
+  discount  Float
+  type      String   // e.g. "PERCENTAGE" or "FLAT"
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+}
