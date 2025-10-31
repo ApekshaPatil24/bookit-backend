@@ -18,7 +18,7 @@ export const createBooking = async (req: Request, res: Response) => {
       slotId,
     } = req.body;
 
-    // ✅ Validate experience exists
+    //  Validate experience exists
     const experience = await prisma.experience.findUnique({
       where: { id: experienceId },
     });
@@ -26,7 +26,7 @@ export const createBooking = async (req: Request, res: Response) => {
     if (!experience) {
       return res.status(400).json({ error: "Invalid experience ID" });
     }
-    // ✅ If slotId provided, validate it
+    //  If slotId provided, validate it
     let slot = null;
     if (slotId) {
       slot = await prisma.slot.findUnique({ where: { id: slotId } });
@@ -35,7 +35,7 @@ export const createBooking = async (req: Request, res: Response) => {
       }
     }
 
-    // ✅ Create booking safely
+    //  Create booking safely
     const booking = await prisma.booking.create({
       data: {
         experienceId,
@@ -47,10 +47,10 @@ export const createBooking = async (req: Request, res: Response) => {
         selectedTime: selectedTime ? String(selectedTime) : null,
         quantity: quantity ? Number(quantity) : 1,
         status: "confirmed",
-        slotId: slotId || null, // ✅ Link to Slot table
+        slotId: slotId || null, // Link to Slot table
       },
       include: {
-        slot: true, // ✅ Return full slot details too
+        slot: true, // Return full slot details too
       },
     });
 
@@ -61,7 +61,7 @@ export const createBooking = async (req: Request, res: Response) => {
   }
 };
 
-// 🎟️ VALIDATE PROMO CODE
+//  VALIDATE PROMO CODE
 export const validatePromo = async (req: Request, res: Response) => {
   try {
     const { code, amount } = req.body;

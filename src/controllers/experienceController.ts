@@ -1,7 +1,7 @@
 import { Request, Response } from "express";
 import prisma from "../utils/prismaClient";
 
-// GET /api/experiences (already present)
+// GET /api/experiences 
 export const getExperiences = async (req: Request, res: Response) => {
   try {
     const experiences = await prisma.experience.findMany({

@@ -4,13 +4,13 @@ import prisma from "../utils/prismaClient";
 
 const router = express.Router();
 
-// ✅ Create booking
+//  Create booking
 router.post("/", createBooking);
 
-// ✅ Validate promo
+// Validate promo
 router.post("/promo/validate", validatePromo);
 
-// ✅ Get all bookings
+// Get all bookings
 router.get("/", async (req, res) => {
   try {
     const bookings = await prisma.booking.findMany({
@@ -24,7 +24,7 @@ router.get("/", async (req, res) => {
   }
 });
 
-// ✅ Get single booking
+// Get single booking
 router.get("/:id", async (req, res) => {
   try {
     const booking = await prisma.booking.findUnique({

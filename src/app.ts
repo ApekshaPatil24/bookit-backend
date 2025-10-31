@@ -11,11 +11,11 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-// ✅ ROUTES
+// ROUTES
 app.use("/api/experiences", experienceRoutes);
 app.use("/api/bookings", bookingRoutes);
 
-// ✅ TEST ROUTE (add this below routes)
+// TEST ROUTE (add this below routes)
 app.get("/", (req, res) => {
   res.send("API is running ✅");
 });
